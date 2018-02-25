@@ -67,7 +67,8 @@ install virtualenv
 
 `pip install virtualenv`
 
-
+install python mssql driver 
+[Mssql server install guid](https://docs.microsoft.com/en-us/sql/connect/python/pyodbc/python-sql-driver-pyodbc)
 ### 3. install code
 upload code ไปที่ /var/www/html
 inport mysql database
