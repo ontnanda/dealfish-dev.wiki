@@ -132,5 +132,6 @@ db='big_data'  // database
 ```
 
 copy python code in /var/www/html/batch/ckan  ไปยัง path script ของ ckan ที่ลงไว้ ทั้ง 2 ไฟล์ คือ 
-route.py  กับ user.py
+route.py  กับ user.py ใช้การเสริทไฟล์หา เอานะครับว่ามันลงท่ตรงไหน
+restart apache2  กับ nginx
  
