@@ -1,5 +1,5 @@
 
-1. install Apache, PHP 7.1 and MySQL on CentOS 
+### 1. install Apache, PHP 7.1 and MySQL on CentOS 
 
 ```
 rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY*
@@ -46,7 +46,7 @@ systemctl restart httpd.service
 
 ```
 
-2. install python
+### 2. install python
 
 ```
 yum install gcc openssl-devel bzip2-devel
@@ -68,4 +68,4 @@ install virtualenv
 `pip install virtualenv`
 
 
-3. fix ckan code
+### 3. fix ckan code
