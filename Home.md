@@ -68,4 +68,33 @@ install virtualenv
 `pip install virtualenv`
 
 
-### 3. fix ckan code
+### 3. install code
+upload code ไปที่ /var/www/html
+inport mysql database
+
+แก้ไฟล์ /var/www/html/batch/config.ini
+
+```
+[DRR_SITE]
+datasource_type=mssql     
+base_url='http://164.115.42.74:9000/'  //แก้ชื่อของ url ของ site
+ckan_url='http://164.115.42.68'    // url ของ ckan
+ckan_url_php='http://164.115.42.68'  // url ของ api ckan
+ckan_url_api_search_by_id='/api/action/package_search?q=&fq=id:'   
+ckan_url_post = ':3000/dataset'  // path ของ api ที่ใช้ยิเข้าไปที่ ckan
+
+mssql_conf = 'DRIVER={ODBC Driver 13 for SQL Server};SERVER=164.115.42.71;PORT=1433;UID=sa;DATABASE=MICT_VEC;PWD=qwER1234!@#$'   // config sql server ใช้กับ python
+mssql_conf_php = 'sqlsrv:server=164.115.42.71;database=MICT_VEC' // config sql server ใช้กับ php
+mssql_conf_php_username = 'sa'  // username sql server ใช้กับ php
+mssql_conf_php_password = 'qwER1234!@#$' // password sql server ใช้กับ php
+mssql_conf_php_db = 'MICT_VEC' // database name sql server ใช้กับ php
+
+header_logo = 'ckan-logo.png'
+
+[DRR_SITE.MYSQL]
+host='localhost'  // host ของ mysql ไว้เก็บ config 
+user='root' // user name 
+password='password'  // password
+db='big_data'  // database
+```
+ 
