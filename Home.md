@@ -45,6 +45,31 @@ yum -y install php-gd php-ldap php-odbc php-pear php-xml php-xmlrpc php-mbstring
 systemctl restart httpd.service
 
 ```
+install php mssql
+
+```
+sudo su
+curl https://packages.microsoft.com/config/rhel/7/prod.repo > /etc/yum.repos.d/mssql-release.repo
+exit
+sudo yum update
+sudo yum remove unixODBC-utf16-devel
+sudo ACCEPT_EULA=Y yum install msodbcsql mssql-tools 
+sudo yum install unixODBC-devel
+echo 'export PATH="$PATH:/opt/mssql-tools/bin"' >> ~/.bash_profile
+echo 'export PATH="$PATH:/opt/mssql-tools/bin"' >> ~/.bashrc
+source ~/.bashrc
+
+sudo pecl install sqlsrv
+sudo pecl install pdo_sqlsrv
+
+echo "extension=sqlsrv.so" > /etc/php.d/sqlsrv.ini
+echo "extension=pdo_sqlsrv.so" > /etc/php.d/pdo_sqlsrv.ini
+
+sudo setsebool -P httpd_can_network_connect_db 1
+systemctl restart httpd.service
+
+```
+
 
 ### 2. install python
 
@@ -68,7 +93,14 @@ install virtualenv
 `pip install virtualenv`
 
 install python mssql driver 
-[Mssql server install guid](https://docs.microsoft.com/en-us/sql/connect/python/pyodbc/python-sql-driver-pyodbc)
+```
+sudo su 
+wget https://gallery.technet.microsoft.com/ODBC-Driver-13-for-SQL-8d067754/file/153653/4/install.sh 
+sh install.sh
+
+sudo -H pip install pyodbc
+```
+
 ### 3. install code
 upload code ไปที่ /var/www/html
 inport mysql database
@@ -98,4 +130,7 @@ user='root' // user name
 password='password'  // password
 db='big_data'  // database
 ```
+
+copy python code in /var/www/html/batch/ckan  ไปยัง path script ของ ckan ที่ลงไว้ ทั้ง 2 ไฟล์ คือ 
+route.py  กับ user.py
  
